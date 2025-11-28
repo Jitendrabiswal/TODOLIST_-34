@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <style>
+      i{
+        float: right;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="row">
+        <div class="col-5 m-auto mt-5">
+          <h1>TODO LIST</h1>
+          <input type="text" placeholder="enter task" id="inp" class="form-control">
+          <button class="btn btn-dark mb-3 mt-3" id="btn">add</button>
+          <div>
+            <ul id="display" class="list-group">
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let btnTag = document.getElementById("btn");
+      let ulTag = document.getElementById("display");
+      let inpTag=document.getElementById('inp');
+      let tasks=[];
+      btnTag.addEventListener("click", (event) => {
+          let text=inpTag.value;
+          inpTag.value="";
+            tasks.push(text);
+            print();
+      });
+
+      function print(){
+        let html="";
+        tasks.forEach((t,i)=>{
+            html += `<li class="list-group-item">${t} <i class="fa-solid fa-delete-left" onclick='deleteTask(${i})'></i></li>`
+        });
+        ulTag.innerHTML=html;
+      }
+
+      function deleteTask(i){
+        tasks.splice(i,1);
+        print();
+      }
+    </script>
+  </body>
+</html>
